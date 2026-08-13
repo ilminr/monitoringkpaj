@@ -1,0 +1,461 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.20),
+            rgba(255,255,255,0.20)
+        ),
+        url("background.png");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    background:linear-gradient(180deg,#0d2f8d,#123fbb);
+
+    overflow:hidden;
+
+    transition:.35s;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+    padding:35px 20px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+.logo i{
+    font-size:28px;
+}
+
+.logo h2{
+    font-size:22px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:25px 18px;
+}
+
+.sidebar ul li{
+    margin-bottom:12px;
+}
+
+.sidebar ul li a{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    color:#fff;
+    text-decoration:none;
+    padding:16px 18px;
+    border-radius:14px;
+    transition:.3s;
+    font-size:18px;
+}
+
+.sidebar ul li a i{
+    width:22px;
+    text-align:center;
+    font-size:20px;
+}
+
+.sidebar ul li a:hover{
+    background:rgba(255,255,255,.12);
+    transform:translateX(5px);
+}
+
+.sidebar ul li a.active{
+    background:#1d63da;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+
+.sidebar::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("sidebar.png") center bottom no-repeat;
+    background-size:100% auto;
+    opacity:.15;
+    pointer-events:none;
+}
+
+.sidebar > *{
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   KONTEN UTAMA
+========================= */
+
+.main-content{
+    margin-left:250px;
+    min-height:100vh;
+    padding:35px;
+}
+
+.container{
+    max-width:1200px;
+    margin:0 auto;
+}
+
+.container > h1{
+    color:#173d9b;
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:999;
+}
+
+.overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.menu-toggle{
+
+    display:none;
+
+    position:fixed;
+
+    top:15px;
+    left:15px;
+
+    width:46px;
+    height:46px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#1e3a8a;
+
+    color:#fff;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    z-index:1001;
+}
+
+/* =========================
+   FORM TAMBAH USER
+========================= */
+
+.form-box{
+    background:#ffffff;
+    border-radius:16px;
+    padding:28px;
+    margin-bottom:28px;
+    box-shadow:0 8px 22px rgba(15,23,42,.12);
+}
+
+.form-box h2{
+    color:#173d9b;
+    font-size:22px;
+    margin-bottom:22px;
+}
+
+.form-box form{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px 20px;
+}
+
+.form-box label{
+    display:block;
+    margin-bottom:7px;
+    color:#1e293b;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.form-box input,
+.form-box select{
+    width:100%;
+    height:44px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    padding:0 12px;
+    outline:none;
+    font-size:14px;
+    background:#fff;
+}
+
+.form-box input:focus,
+.form-box select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+
+.btn-simpan{
+    width:160px;
+    height:44px;
+    align-self:end;
+    border:none;
+    border-radius:8px;
+    background:#1d63da;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-simpan:hover{
+    background:#123fbb;
+    transform:translateY(-2px);
+}
+
+/* =========================
+   TABEL USER
+========================= */
+
+.table-box{
+    background:#ffffff;
+    border-radius:16px;
+    padding:28px;
+    box-shadow:0 8px 22px rgba(15,23,42,.12);
+    overflow-x:auto;
+}
+
+.table-box h2{
+    color:#173d9b;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+thead{
+    background:#173d9b;
+}
+
+th{
+    padding:14px 12px;
+    color:#fff;
+    font-size:14px;
+    text-align:left;
+}
+
+th:first-child{
+    border-radius:8px 0 0 8px;
+}
+
+th:last-child{
+    border-radius:0 8px 8px 0;
+}
+
+td{
+    padding:14px 12px;
+    border-bottom:1px solid #e2e8f0;
+    color:#334155;
+    font-size:14px;
+}
+
+tbody tr:hover{
+    background:#eff6ff;
+}
+
+.edit-btn,
+.hapus-btn{
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:7px;
+    text-decoration:none;
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:#f59e0b;
+    margin-right:6px;
+}
+
+.edit-btn:hover{
+    background:#d97706;
+}
+
+.hapus-btn{
+    background:#dc2626;
+}
+
+.hapus-btn:hover{
+    background:#b91c1c;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:991px){
+
+    .sidebar{
+        left:-260px;
+        width:250px;
+    }
+
+    .sidebar.show{
+        left:0;
+    }
+
+    .menu-toggle{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    .main-content{
+        margin-left:0;
+        padding:80px 25px 25px;
+    }
+
+    .container{
+        max-width:100%;
+    }
+
+    .form-box form{
+        grid-template-columns:1fr;
+    }
+
+    .btn-simpan{
+        width:100%;
+    }
+
+    table{
+        min-width:700px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    .main-content{
+        padding:75px 18px 20px;
+    }
+
+    .container>h1{
+        font-size:28px;
+    }
+
+    .form-box,
+    .table-box{
+        padding:20px;
+    }
+
+    .form-box h2,
+    .table-box h2{
+        font-size:20px;
+    }
+
+    .btn-simpan{
+        width:100%;
+    }
+
+    .edit-btn,
+    .hapus-btn{
+        display:block;
+        width:100%;
+        text-align:center;
+        margin-bottom:8px;
+        margin-right:0;
+    }
+
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width:480px){
+
+    .main-content{
+        padding:70px 12px 18px;
+    }
+
+    .container>h1{
+        font-size:24px;
+    }
+
+    .form-box,
+    .table-box{
+        padding:16px;
+    }
+
+    .form-box input,
+    .form-box select{
+        height:42px;
+    }
+
+    .btn-simpan{
+        height:42px;
+        font-size:14px;
+    }
+
+    th,
+    td{
+        font-size:13px;
+        padding:12px 10px;
+    }
+
+}
